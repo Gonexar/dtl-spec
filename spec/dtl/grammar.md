@@ -1,4 +1,4 @@
-# DTL Grammar — v2.0
+# DTL Grammar — v2.1
 
 ## Three Dialects
 
@@ -25,7 +25,8 @@ Where OUTCOME is composed of:
 ```
 OUTCOME
   ├── PHASE   → execution mechanics  (COMPLETED, FAILED, SKIPPED)
-  └── RESULT  → domain semantics     (SUCCESS, CONSISTENT, VALID, EXPIRED, INFRA_UNAVAILABLE)
+  └── RESULT  → domain semantics     (SUCCESS, FAILED, CONSISTENT, INCONSISTENT, SATISFIED,
+                                       UNSATISFIED, VALID, EXPIRED, INFRA_UNAVAILABLE)
 ```
 
 `SKIPPED` signals a consciously bypassed operation — typically because a
@@ -36,7 +37,7 @@ No retry. No timeout. `durationMs` is always `0`.
 |---|---|---|
 | SOURCE | `source` | Stable component name, no dynamic values |
 | OPERATION | `operation` | Domain verb in UPPER_SNAKE_CASE |
-| OUTCOME | `outcome.phase` + `outcome.result` | `phase`: COMPLETED, FAILED, SKIPPED — `result`: SUCCESS, CONSISTENT, VALID, EXPIRED, UNSATISFIED, INFRA_UNAVAILABLE |
+| OUTCOME | `outcome.phase` + `outcome.result` | `phase`: COMPLETED, FAILED, SKIPPED — `result`: SUCCESS, FAILED, CONSISTENT, INCONSISTENT, SATISFIED, UNSATISFIED, VALID, EXPIRED, INFRA_UNAVAILABLE |
 | DURATION | `durationMs` | Integer milliseconds, zero is valid |
 
 ---
@@ -77,6 +78,7 @@ Common metadata present in every DTL message, regardless of dialect.
 
 ```json
 {
+  "schemaVersion": "2.1",
   "id":        "<uuid-v4>",
   "type":      "EVENT | LOG | INFRA_STATE",
   "level":     "INFO | WARN | ERROR | DEBUG | FATAL",
@@ -86,11 +88,12 @@ Common metadata present in every DTL message, regardless of dialect.
 
 ## Context
 
-Execution correlation metadata, inside every payload.
+Execution correlation metadata, in the `context` field of every payload.
 
 ```json
 {
   "traceId":       "<w3c-hex-32>",
+  "spanId":        "<w3c-hex-16>",
   "instanceId":    "<service-instance-id>",
   "tenantId":      "<tenant-id>",
   "correlationId": "<correlation-id>"
@@ -100,8 +103,9 @@ Execution correlation metadata, inside every payload.
 | Field | Required | Format |
 |---|---|---|
 | `traceId` | Yes | W3C hex 32 chars lowercase |
+| `spanId` | No | W3C hex 16 chars lowercase, from the active span |
 | `instanceId` | Yes | Service instance identifier |
-| `tenantId` | No | Tenant identifier for multi-tenant systems |
+| `tenantId` | No | Account that owns the operation |
 | `correlationId` | No | Cross-system correlation identifier |
 
 ---

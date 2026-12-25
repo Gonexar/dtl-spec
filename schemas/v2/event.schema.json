@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dtl-spec.io/schemas/v2/event.schema.json",
+  "title": "DTL EVENT payload",
+  "type": "object",
+  "required": [
+    "payloadType",
+    "source",
+    "operation",
+    "outcome",
+    "durationMs",
+    "context"
+  ],
+  "properties": {
+    "payloadType": {
+      "const": "EVENT"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "operation": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+    },
+    "outcome": {
+      "type": "object",
+      "required": [
+        "phase",
+        "result"
+      ],
+      "properties": {
+        "phase": {
+          "enum": [
+            "COMPLETED",
+            "FAILED",
+            "SKIPPED"
+          ]
+        },
+        "result": {
+          "enum": [
+            "SUCCESS",
+            "FAILED",
+            "CONSISTENT",
+            "INCONSISTENT",
+            "SATISFIED",
+            "UNSATISFIED",
+            "VALID",
+            "EXPIRED",
+            "INFRA_UNAVAILABLE"
+          ]
+        }
+      }
+    },
+    "durationMs": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "data": {
+      "type": "object"
+    },
+    "reason": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/reason"
+        }
+      ]
+    },
+    "context": {
+      "$ref": "context.schema.json"
+    }
+  },
+  "if": {
+    "properties": {
+      "outcome": {
+        "properties": {
+          "phase": {
+            "const": "SKIPPED"
+          }
+        },
+        "required": [
+          "phase"
+        ]
+      }
+    },
+    "required": [
+      "outcome"
+    ]
+  },
+  "then": {
+    "required": [
+      "reason"
+    ],
+    "properties": {
+      "outcome": {
+        "properties": {
+          "result": {
+            "const": "INFRA_UNAVAILABLE"
+          }
+        }
+      },
+      "durationMs": {
+        "const": 0
+      },
+      "reason": {
+        "type": "object",
+        "properties": {
+          "reasonType": {
+            "const": "SKIP"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "reason": {
+      "type": "object",
+      "required": [
+        "reasonType",
+        "component",
+        "instance",
+        "state"
+      ],
+      "properties": {
+        "reasonType": {
+          "enum": [
+            "SKIP",
+            "ERROR"
+          ]
+        },
+        "component": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "instance": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "state": {
+          "enum": [
+            "HEALTHY",
+            "DEGRADED",
+            "UNAVAILABLE"
+          ]
+        },
+        "message": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Never the raw exception message by default"
+        }
+      }
+    }
+  }
+}

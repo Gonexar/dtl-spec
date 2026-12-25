@@ -127,8 +127,9 @@ All three dialects share the same envelope wrapper:
 | Field | Required | Format | Purpose |
 |-------|----------|--------|---------|
 | `traceId` | yes | 32-char lowercase hex (W3C) | Correlates all events in a flow |
+| `spanId` | no | 16-char lowercase hex (W3C) | Active span when the fact happened |
 | `instanceId` | yes | string | Identifies the service instance |
-| `tenantId` | no | string | Multi-tenant isolation |
+| `tenantId` | no | string | Account that owns the operation |
 | `correlationId` | no | string | Cross-system tracing |
 
 ---

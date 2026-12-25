@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dtl-spec.io/schemas/v2/infra-state.schema.json",
+  "title": "DTL INFRA_STATE payload",
+  "type": "object",
+  "required": [
+    "payloadType",
+    "component",
+    "instance",
+    "probe",
+    "evidence",
+    "states",
+    "overall",
+    "context"
+  ],
+  "properties": {
+    "payloadType": {
+      "const": "INFRA_STATE"
+    },
+    "component": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+    },
+    "instance": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "probe": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "evidence": {
+      "type": "object"
+    },
+    "states": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "status",
+          "evidence"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "evidence": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "overall": {
+      "enum": [
+        "HEALTHY",
+        "DEGRADED",
+        "UNAVAILABLE"
+      ]
+    },
+    "context": {
+      "$ref": "context.schema.json"
+    }
+  }
+}
