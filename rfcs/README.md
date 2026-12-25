@@ -8,9 +8,10 @@ Design documents that record the motivation, decisions, and rationale behind DTL
 
 | RFC | Title | Status | Supersedes |
 |-----|-------|--------|------------|
-| [RFC-0001](./RFC-0001-domain-telemetry-language.md) | Domain Telemetry Language v2.0 | PROPOSED | DTS v1.0 |
+| [RFC-0001](./RFC-0001-domain-telemetry-language.md) | Domain Telemetry Language v2.1 | PROPOSED | DTS v1.0 |
 | [RFC-0002](./RFC-0002-dtl-vis-visual-specification.md) | DTL-VIS Visual Specification v1.0 | PROPOSED | — |
 | [RFC-0003](./RFC-0003-DTL-INFRA.md) | DTL-INFRA Infrastructure State Extension v1.0 | PROPOSED | — |
+| [RFC-0004](./RFC-0004-telemetry-boundary-and-versioning.md) | Telemetry boundary and DTL versioning v1.0 | PROPOSED | — |
 
 ---
 

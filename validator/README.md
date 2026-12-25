@@ -72,5 +72,6 @@ JSON Schema files in `../schemas/` can be used for immediate structural validati
 
 | Schema | Validates |
 |--------|-----------|
-| [`schemas/events/event.schema.json`](../schemas/events/event.schema.json) | DTL event envelope (all dialects) |
+| [`schemas/v2/envelope.schema.json`](../schemas/v2/envelope.schema.json) | DTL v2 envelope, all dialects |
+| [`schemas/events/event.schema.json`](../schemas/events/event.schema.json) | v1 event envelope (historical) |
 | [`schemas/patterns/coordinator.schema.json`](../schemas/patterns/coordinator.schema.json) | Coordinator pattern payload |

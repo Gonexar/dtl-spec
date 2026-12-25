@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.0] — 2026-12-25
+
+- RFC-0004: boundary between telemetry and DTL events, delivery classes, versioning rules
+- Optional `schemaVersion` on the envelope and `spanId` on the context
+- RFC-0001 aligned with `gonexar-oca-sdk` 0.2.1: nested `context`, `FAILED` and `INCONSISTENT` results, `reason` on failures
+- JSON Schemas for the three dialects in `schemas/v2/`
+
 ## [2.0.0] — 2026-06-24
 
 ### DTL v2.0

@@ -1,0 +1,135 @@
+[
+  {
+    "id": "b2668aa7-3573-41e2-8bed-72a4fd5aa210",
+    "type": "EVENT",
+    "level": "INFO",
+    "createdAt": 1798236664169,
+    "payload": {
+      "source": "AnalysisCoordinator",
+      "operation": "EXECUTE",
+      "outcome": {
+        "phase": "COMPLETED",
+        "result": "SUCCESS"
+      },
+      "durationMs": 142,
+      "data": {
+        "matches": 3
+      },
+      "reason": null,
+      "context": {
+        "traceId": "6a3a893f847ed2d747f95ea7aaead2c2",
+        "instanceId": "f516c69ca51a",
+        "tenantId": null,
+        "correlationId": null
+      },
+      "payloadType": "EVENT"
+    }
+  },
+  {
+    "id": "82da92e5-e0a6-4c3c-aa9d-9b3f7a37e601",
+    "type": "EVENT",
+    "level": "ERROR",
+    "createdAt": 1798236664169,
+    "payload": {
+      "source": "UserContextClient",
+      "operation": "FETCH",
+      "outcome": {
+        "phase": "FAILED",
+        "result": "FAILED"
+      },
+      "durationMs": 30,
+      "data": {},
+      "reason": {
+        "reasonType": "ERROR",
+        "component": "API",
+        "instance": "api-01",
+        "state": "UNAVAILABLE",
+        "message": null
+      },
+      "context": {
+        "traceId": "6a3a893f847ed2d747f95ea7aaead2c2",
+        "instanceId": "f516c69ca51a",
+        "tenantId": null,
+        "correlationId": null
+      },
+      "payloadType": "EVENT"
+    }
+  },
+  {
+    "id": "fad0a613-eb1d-4f9f-958b-72710ccda4fa",
+    "type": "EVENT",
+    "level": "WARN",
+    "createdAt": 1798236664169,
+    "payload": {
+      "source": "KeySourceCoordinator",
+      "operation": "WARMUP_FETCH",
+      "outcome": {
+        "phase": "SKIPPED",
+        "result": "INFRA_UNAVAILABLE"
+      },
+      "durationMs": 0,
+      "data": {},
+      "reason": {
+        "reasonType": "SKIP",
+        "component": "REDIS",
+        "instance": "redis-01",
+        "state": "UNAVAILABLE"
+      },
+      "context": {
+        "traceId": "6a3a893f847ed2d747f95ea7aaead2c2",
+        "instanceId": "f516c69ca51a",
+        "tenantId": "42",
+        "correlationId": "x"
+      },
+      "payloadType": "EVENT"
+    }
+  },
+  {
+    "id": "202fab20-a38d-44bd-bea3-dad469d42196",
+    "type": "LOG",
+    "level": "INFO",
+    "createdAt": 1798236664169,
+    "payload": {
+      "resource": "Scheduler",
+      "message": "LIFECYCLE_CHECK",
+      "state": "STARTED",
+      "context": {
+        "traceId": "6a3a893f847ed2d747f95ea7aaead2c2",
+        "instanceId": "f516c69ca51a",
+        "tenantId": null,
+        "correlationId": null
+      },
+      "payloadType": "LOG"
+    }
+  },
+  {
+    "id": "521902e8-b2d4-4ee2-982f-81169ab94975",
+    "type": "INFRA_STATE",
+    "level": "WARN",
+    "createdAt": 1798236664169,
+    "payload": {
+      "component": "REDIS",
+      "instance": "redis-01",
+      "probe": "RedisProbe",
+      "evidence": {
+        "latency_ms": 90
+      },
+      "states": {
+        "latency": {
+          "status": "ELEVATED",
+          "evidence": {
+            "latency_ms": 90
+          }
+        }
+      },
+      "overall": "DEGRADED",
+      "context": {
+        "traceId": "6a3a893f847ed2d747f95ea7aaead2c2",
+        "instanceId": "f516c69ca51a",
+        "tenantId": null,
+        "correlationId": null
+      },
+      "payloadType": "INFRA_STATE"
+    }
+  }
+]

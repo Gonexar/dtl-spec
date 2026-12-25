@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dtl-spec.io/schemas/v2/context.schema.json",
+  "title": "DTL Context",
+  "type": "object",
+  "required": [
+    "traceId",
+    "instanceId"
+  ],
+  "properties": {
+    "traceId": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32}$"
+    },
+    "spanId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{16}$"
+    },
+    "instanceId": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "tenantId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Account that owns the operation"
+    },
+    "correlationId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

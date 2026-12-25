@@ -109,7 +109,7 @@ Four structural patterns classify how a producer uses an `EventPayload`:
 
 | Spec | Version | Status |
 |------|---------|--------|
-| DTL v2.0 | `EVENT` + `LOG` dialects | Proposed |
+| DTL v2.1 | `EVENT` + `LOG` dialects | Proposed |
 | DTL-INFRA v1.0 | `INFRA_STATE` dialect | Proposed |
 | DTL-VIS v1.0 | Visual rendering | Proposed |
 
