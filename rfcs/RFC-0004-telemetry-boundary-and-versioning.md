@@ -68,8 +68,8 @@ Use identificadores internos e códigos de erro.
 
 `schemaVersion` tem a forma `maior.menor`. Ausente equivale a `2.0`.
 
-- **Menor:** inclui campo opcional ou valor novo em enumeração. Leitores antigos continuam funcionando.
-- **Maior:** remove, renomeia ou muda o tipo ou o significado de um campo.
+- **Menor:** inclui campo opcional. Leitores antigos continuam funcionando.
+- **Maior:** remove, renomeia ou muda o tipo ou o significado de um campo, ou inclui valor novo em enumeração. Um leitor tipado não sabe interpretar um valor de enumeração que não conhece.
 
 Leitores **devem** ignorar campos desconhecidos em qualquer nível: envelope, payload e contexto.
 
